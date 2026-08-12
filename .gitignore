@@ -1,0 +1,10 @@
+# Build artifacts
+mpv-build/
+build_libs/
+
+# Python
+__pycache__/
+*.pyc
+
+# Misc
+*.log
