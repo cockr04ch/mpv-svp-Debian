@@ -14,7 +14,8 @@ and writes the mpv config SVP expects.
 ## Features built in
 
 - mpv (git master by default, or `--mpv-release` for the stable release)
-- ffmpeg (latest release) with `libx264`, `libx265`, `vaapi`
+- ffmpeg (latest release) with `libx264`, `libx265`, `vaapi`, and NVIDIA
+  **nvdec/nvenc** (FFmpeg NVENC/NVDEC headers + CUDA)
 - libplacebo with Vulkan + SPIR-V (shaderc) + LittleCMS2
 - VapourSynth bridge (`--vf=vapoursynth:...`)
 - `libmpv` shared library
@@ -39,10 +40,14 @@ Options:
 
 ## NVIDIA / AMD
 
-- **NVIDIA:** use the [`nvidia`](../../tree/nvidia) branch, which adds
-  `libffmpeg-nvenc-dev` and `--enable-nvdec/--enable-nvenc` (needs NVIDIA
-  proprietary drivers + `nvidia-opencl`).
-- **No discrete GPU / integrated (Intel/AMD):** this branch (main), VAAPI.
+This **`nvidia`** branch builds with `nvdec`/`nvenc` (FFmpeg NVIDIA codec
+headers). Runtime requirements:
+
+- NVIDIA proprietary driver (e.g. `nvidia-driver`) — the script installs
+  `nvidia-opencl-icd` for OpenCL.
+- Verify with: `nvidia-smi` and `clinfo`.
+
+> Integrated / no discrete GPU? Use the **`main`** branch (VAAPI-only).
 
 ## After install
 

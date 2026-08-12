@@ -2,8 +2,9 @@
 # mpv-svp-build — build mpv with VapourSynth support for SVP4 (Debian/Ubuntu)
 #
 # This is the generic, installable version of the steps used to set up
-# mpv + VapourSynth on Debian 13. It is VAAPI-only (no NVIDIA). For
-# NVIDIA support use the `nvidia` branch of this repository.
+# mpv + VapourSynth on Debian 13. This branch is the NVIDIA flavour:
+# builds with nvdec/nvenc + nvidia-opencl-icd. For VAAPI-only (no discrete
+# GPU) use the `main` branch.
 #
 # Usage:
 #   ./install.sh                # full build + install
@@ -54,7 +55,8 @@ sudo apt-get install -y \
   libfreetype-dev libfontconfig-dev libva-dev libdrm-dev \
   libasound2-dev libpulse-dev \
   libshaderc-dev glslang-dev liblcms2-dev spirv-headers spirv-tools \
-  lsof libxcb-cursor0 mesa-va-drivers mesa-opencl-icd
+  libffmpeg-nvenc-dev \
+  lsof libxcb-cursor0 mesa-va-drivers mesa-opencl-icd nvidia-opencl-icd
 
 # ---------------------------------------------------------------------------
 # 2. VapourSynth in a virtualenv (no root)
@@ -103,10 +105,12 @@ fi
       ./use-mpv-release
   fi
 
-  # ffmpeg options (VAAPI; NVIDIA en la rama `nvidia`)
+  # ffmpeg options (NVIDIA: nvdec/nvenc via ffnvcodec headers)
   printf '%s\n' --enable-libx264 > ffmpeg_options
   printf '%s\n' --enable-libx265 >> ffmpeg_options
   printf '%s\n' --enable-vaapi  >> ffmpeg_options
+  printf '%s\n' --enable-nvdec  >> ffmpeg_options
+  printf '%s\n' --enable-nvenc  >> ffmpeg_options
 
   # mpv options
   printf '%s\n' -Dvapoursynth=enabled > mpv_options
